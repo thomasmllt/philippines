@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0e5c63">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Voyage">
+  <title>Voyage</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Écran de verrouillage -->
+  <section id="lock" class="lock" hidden>
+    <div class="lock-inner">
+      <div class="lock-logo">🌴</div>
+      <h1>Voyage</h1>
+      <p class="lock-hint">Entrez le code donné par Thomas</p>
+      <div class="dots" id="dots" aria-live="polite"></div>
+      <p class="lock-error" id="lock-error" hidden>Code incorrect</p>
+      <div class="keypad" id="keypad">
+        <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+        <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+        <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+        <button data-k="del" aria-label="Effacer">⌫</button><button data-k="0">0</button><button data-k="ok" class="ok">OK</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Application -->
+  <div id="app" hidden>
+    <header class="topbar">
+      <button class="back" id="back" hidden aria-label="Retour">‹ Retour</button>
+      <h1 id="page-title">Voyage</h1>
+      <span class="offline" id="offline" hidden>hors ligne</span>
+    </header>
+    <main id="view"></main>
+    <nav class="tabs" id="tabs">
+      <a href="#accueil" data-tab="accueil"><span>🏠</span>Accueil</a>
+      <a href="#trajet" data-tab="trajet"><span>🧭</span>Trajet</a>
+      <a href="#docs" data-tab="docs"><span>📄</span>Documents</a>
+      <a href="#listes" data-tab="listes"><span>✅</span>Listes</a>
+      <a href="#aide" data-tab="aide"><span>🆘</span>Aide</a>
+    </nav>
+    <a href="#question" class="fab" id="fab" aria-label="Poser une question">💬</a>
+  </div>
+
+  <div id="loading" class="loading">Chargement…</div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
